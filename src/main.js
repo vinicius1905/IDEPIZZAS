@@ -8,12 +8,18 @@ const PRICING = {
   minimumGuests: 20,
 }
 
+// Informe aqui o WhatsApp comercial com DDI e DDD, somente números. Ex.: 5511999999999
+const BUSINESS_WHATSAPP = '5511985360160'
+
 const state = {
   plan: 'basic',
   guests: 20,
   drinks: false,
   waiters: 0,
   travelFee: 0,
+  customerName: '',
+  eventDate: '',
+  eventAddress: '',
 }
 
 const money = (value) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -97,6 +103,11 @@ function render() {
                   </button>
                 </div>
               </div>
+              <div class="proposal-fields">
+                <label class="proposal-field proposal-field-wide"><span class="input-label">Seu nome</span><input id="customerName" type="text" value="${state.customerName}" placeholder="Como podemos chamar você?" /></label>
+                <label class="proposal-field"><span class="input-label">Data prevista</span><input id="eventDate" type="date" value="${state.eventDate}" /></label>
+                <label class="proposal-field"><span class="input-label">Endereço do evento</span><input id="eventAddress" type="text" value="${state.eventAddress}" placeholder="Cidade e endereço" /></label>
+              </div>
               <div class="form-row">
                 <label class="field"><span class="input-label">Quantidade de pessoas</span><span class="field-control"><input id="guests" type="number" min="${PRICING.minimumGuests}" step="1" value="${state.guests}" inputmode="numeric" /><small>mín. ${PRICING.minimumGuests}</small></span></label>
                 <label class="field"><span class="input-label">Garçons opcionais</span><span class="field-control"><input id="waiters" type="number" min="0" step="1" value="${state.waiters}" inputmode="numeric" /><small>${money(PRICING.waiter)} cada</small></span></label>
@@ -113,6 +124,8 @@ function render() {
               </div>
               <div class="estimate-detail"><span>${money(result.perGuest)} por pessoa</span><span>deslocamento conforme região</span></div>
               <p class="disclaimer">Estimativa inicial. O valor final depende da confirmação da data, local e taxa de deslocamento conforme a região.</p>
+              <button class="button button-whatsapp" id="whatsappQuote" type="button">Enviar orçamento pelo WhatsApp <span>↗</span></button>
+              <p class="whatsapp-feedback" id="whatsappFeedback" aria-live="polite"></p>
             </div>
           </div>
           <div class="scroll-cue"><span></span> role para conhecer</div>
@@ -215,6 +228,10 @@ function bindEvents() {
     state.drinks = event.target.checked
     updateEstimateOnly()
   })
+  document.querySelector('#customerName')?.addEventListener('input', (event) => { state.customerName = event.target.value })
+  document.querySelector('#eventDate')?.addEventListener('input', (event) => { state.eventDate = event.target.value })
+  document.querySelector('#eventAddress')?.addEventListener('input', (event) => { state.eventAddress = event.target.value })
+  document.querySelector('#whatsappQuote')?.addEventListener('click', sendWhatsAppQuote)
 
   document.querySelector('#contactForm')?.addEventListener('submit', (event) => {
     event.preventDefault()
@@ -222,6 +239,36 @@ function bindEvents() {
     feedback.textContent = 'Sua solicitação foi preparada. Agora é só conectar este formulário ao canal de atendimento da Ide Pizzas Eventos.'
     feedback.classList.add('show')
   })
+}
+
+function formatDate(value) {
+  if (!value) return 'A definir'
+  return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short' }).format(new Date(`${value}T12:00:00`))
+}
+
+function buildQuoteMessage() {
+  const result = estimate()
+  const plan = PRICING[state.plan]
+  const drinksLine = state.drinks ? `Com bebidas (+${money(PRICING.drinks)} por pessoa)` : 'Sem bebidas'
+  const waitersLine = state.waiters ? `${state.waiters} garçom${state.waiters > 1 ? 's' : ''} (+${money(result.waiters)})` : 'Sem garçons'
+  return `Olá! Gostaria de solicitar um orçamento para meu evento na Ide Pizzas Eventos.\n\n*DADOS DO EVENTO*\nNome: ${state.customerName || 'Não informado'}\nData prevista: ${formatDate(state.eventDate)}\nEndereço: ${state.eventAddress || 'A definir'}\nQuantidade: ${state.guests} pessoas\n\n*PLANO E ADICIONAIS*\nPlano: ${plan.label} — ${money(plan.price)} por pessoa\n${drinksLine}\n${waitersLine}\nDeslocamento: custeado conforme a região\n\n*ESTIMATIVA*\nValor por pessoa: ${money(result.perGuest)}\nValor estimado do evento: ${money(result.total)}\n\nAguardo a confirmação da disponibilidade e da proposta final. Obrigado!`
+}
+
+async function sendWhatsAppQuote() {
+  const feedback = document.querySelector('#whatsappFeedback')
+  const message = buildQuoteMessage()
+  if (BUSINESS_WHATSAPP) {
+    window.open(`https://wa.me/${BUSINESS_WHATSAPP}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
+    feedback.textContent = 'Abrindo o WhatsApp com o orçamento preenchido.'
+  } else {
+    try {
+      await navigator.clipboard.writeText(message)
+      feedback.textContent = 'Mensagem de orçamento copiada. Configure o número comercial para abrir o WhatsApp automaticamente.'
+    } catch {
+      feedback.textContent = 'Configure o número comercial para abrir o WhatsApp automaticamente.'
+    }
+  }
+  feedback.classList.add('show')
 }
 
 function updateEstimateOnly() {

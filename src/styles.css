@@ -67,6 +67,12 @@ button { cursor: pointer; }
 .plan-option.active, .plan-option:hover { background: var(--paper); border-color: var(--paper); color: var(--green); }
 .plan-option.active small { color: var(--muted); }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.proposal-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 13px; margin-bottom: 7px; }
+.proposal-field { display: block; margin-bottom: 14px; }
+.proposal-field-wide { grid-column: 1 / -1; }
+.proposal-field input { width: 100%; min-height: 39px; background: rgba(0,0,0,.12); border: 0; border-bottom: 1px solid #82a290; outline: 0; color: white; padding: 9px 10px; font: 13px var(--sans); }
+.proposal-field input::placeholder { color: #8aa899; }
+.proposal-field input::-webkit-calendar-picker-indicator { filter: invert(1) opacity(.7); }
 .field, .travel-field { display: block; margin-bottom: 16px; }
 .field-control, .currency-input { display: flex; align-items: center; background: rgba(0,0,0,.12); border-bottom: 1px solid #82a290; min-height: 43px; }
 .field-control input, .currency-input input { background: transparent; border: 0; outline: 0; color: white; width: 100%; min-width: 0; font: 500 17px var(--serif); padding: 9px 10px; }
@@ -95,6 +101,10 @@ button { cursor: pointer; }
 .estimate-total > strong { color: #f6d99b; font: 700 27px var(--serif); white-space: nowrap; }
 .estimate-detail { display: flex; justify-content: space-between; gap: 10px; color: #c5d7c9; font: 9px var(--mono); margin-top: 8px; }
 .disclaimer { color: #a7bdad; font: 9px/1.45 var(--mono); margin: 18px 0 0; }
+.button-whatsapp { width: 100%; min-height: 43px; margin-top: 18px; background: #d4ae62; color: var(--green-dark); }
+.button-whatsapp:hover { background: #e2c17d; }
+.whatsapp-feedback { display: none; color: #e4c985; font: 9px/1.5 var(--mono); margin: 10px 0 0; }
+.whatsapp-feedback.show { display: block; }
 .scroll-cue { position: absolute; bottom: 28px; left: max(32px, calc((100% - 1160px) / 2)); color: #8d9b91; font: 9px var(--mono); text-transform: uppercase; letter-spacing: .12em; display: flex; gap: 10px; align-items: center; }
 .scroll-cue span { display: block; width: 26px; height: 1px; background: var(--gold); }
 .section { padding: 112px 0; }
