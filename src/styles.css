@@ -60,7 +60,7 @@ button { cursor: pointer; }
 .form-block { margin-bottom: 19px; }
 .input-label { color: #bbcec2; display: block; font: 10px var(--mono); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 9px; }
 .plan-switcher { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-.plan-option { display: flex; flex-direction: column; gap: 7px; align-items: flex-start; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.2); color: #e7efe8; padding: 12px 13px; text-align: left; transition: .2s; }
+.plan-option { display: flex; flex-direction: column; gap: 7px; align-items: flex-start; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.2); color: #e7efe8; padding: 12px 13px; text-align: left; font-size: 30px; transition: .2s; }
 .plan-option span { font: 10px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
 .plan-option strong { font: 600 18px var(--serif); }
 .plan-option small { color: #b4c8ba; font: 9px var(--mono); }

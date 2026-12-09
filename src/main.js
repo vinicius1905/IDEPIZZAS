@@ -80,10 +80,10 @@ function render() {
                 <label class="input-label">Escolha o plano</label>
                 <div class="plan-switcher" role="radiogroup" aria-label="Planos">
                   <button class="plan-option ${state.plan === 'basic' ? 'active' : ''}" data-plan="basic" role="radio" aria-checked="${state.plan === 'basic'}">
-                    <span>Básico</span><strong>Ver inclusões</strong>
+                    <span>Básico</span>
                   </button>
                   <button class="plan-option ${state.plan === 'premium' ? 'active' : ''}" data-plan="premium" role="radio" aria-checked="${state.plan === 'premium'}">
-                    <span>Premium</span><strong>Ver inclusões</strong>
+                    <span>Premium</span>
                   </button>
                 </div>
               </div>
