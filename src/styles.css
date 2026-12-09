@@ -101,6 +101,10 @@ button { cursor: pointer; }
 .estimate-total > strong { color: #f6d99b; font: 700 27px var(--serif); white-space: nowrap; }
 .estimate-detail { display: flex; justify-content: space-between; gap: 10px; color: #c5d7c9; font: 9px var(--mono); margin-top: 8px; }
 .disclaimer { color: #a7bdad; font: 9px/1.45 var(--mono); margin: 18px 0 0; }
+.quote-info { border-top: 1px solid rgba(255,255,255,.22); padding-top: 14px; margin-top: 2px; }
+.quote-info strong, .quote-info span { display: block; }
+.quote-info strong { color: #e4c985; font: 600 11px var(--sans); }
+.quote-info span { color: #a9c0b0; font: 9px/1.45 var(--mono); margin-top: 5px; }
 .button-whatsapp { width: 100%; min-height: 43px; margin-top: 18px; background: #d4ae62; color: var(--green-dark); }
 .button-whatsapp:hover { background: #e2c17d; }
 .whatsapp-feedback { display: none; color: #e4c985; font: 9px/1.5 var(--mono); margin: 10px 0 0; }
