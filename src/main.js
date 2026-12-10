@@ -6,6 +6,31 @@ const PRICING = {
   minimumGuests: 20,
 }
 
+const MENU = {
+  basic: {
+    label: 'Sabores Básicos',
+    intro: 'Clássicos que agradam todos os convidados.',
+    items: [
+      ['Muçarela', 'Muçarela e orégano'], ['Calabresa', 'Calabresa fatiada e cebola'], ['Margherita', 'Muçarela, parmesão, manjericão e tomate'], ['Portuguesa', 'Presunto, muçarela, ovo cozido e cebola'], ['Bacon', 'Muçarela e bacon'], ['Peito de peru', 'Peito de peru, muçarela e Catupiry'], ['Baiana', 'Calabresa, ovos, cebola e molho de pimenta'], ['Frango com bacon', 'Frango, muçarela e bacon'], ['Milho com bacon', 'Muçarela, milho e bacon'], ['Caipira', 'Frango, milho e Catupiry'], ['Brócolis', 'Muçarela e brócolis'], ['Alho', 'Muçarela e alho'],
+    ],
+  },
+  premium: {
+    label: 'Sabores Premium',
+    intro: 'Combinações especiais para deixar o evento ainda mais marcante.',
+    items: [
+      ['Dona Tereza', 'Calabresa, muçarela, bacon, tomate-cereja e redução de vinagre balsâmico'], ['Palmito', 'Muçarela e palmito'], ['Pepperoni', 'Muçarela e pepperoni'], ['Carne seca com abóbora', 'Purê de abóbora, carne seca e muçarela'], ['Queijo brie com geleia', 'Muçarela, queijo Brie e geleia'], ['Frango com Catupiry', 'Frango e Catupiry'], ['4 queijos', 'Muçarela, parmesão, gorgonzola e Catupiry'], ['5 queijos', 'Muçarela, parmesão, gorgonzola, provolone e Catupiry'],
+    ],
+    extra: 'Entradas inclusas: patê de gorgonzola e bruschetta.',
+  },
+  sweets: {
+    label: 'Doces',
+    intro: 'Para fechar a experiência com uma fatia doce.',
+    items: [
+      ['Romeu e Julieta', 'Muçarela e goiabada'], ['Brigadeiro', 'Brigadeiro com granulado'], ['Delícia de uva', 'Brigadeiro branco, uvas e granulado'], ['Brigadeiro com banana', 'Brigadeiro com banana'], ['Nutella', 'Creme de avelã Nutella'], ['Prestígio', 'Brigadeiro de coco, brigadeiro e coco ralado'], ['Banoffe', 'Doce de leite, banana e canela'], ['Kinder Bueno', 'Creme com leite e avelã'],
+    ],
+  },
+}
+
 // Informe aqui o WhatsApp comercial com DDI e DDD, somente números. Ex.: 5511999999999
 const BUSINESS_WHATSAPP = '5511985360160'
 
@@ -17,9 +42,15 @@ const state = {
   customerName: '',
   eventDate: '',
   eventAddress: '',
+  menuTab: 'basic',
 }
 
 const numberValue = (value, fallback = 0) => Math.max(0, Number(value) || fallback)
+
+function renderMenuPanel() {
+  const category = MENU[state.menuTab]
+  return `<div class="menu-panel-head"><div><span class="menu-kicker">Cardápio em detalhes</span><h3>${category.label}</h3></div><p>${category.intro}</p></div><div class="flavor-grid">${category.items.map(([name, ingredients], index) => `<details class="flavor-card" ${index === 0 ? 'open' : ''}><summary><span class="flavor-number">${String(index + 1).padStart(2, '0')}</span><strong>${name}</strong><span class="flavor-toggle">+</span></summary><p>${ingredients}</p></details>`).join('')}</div>${category.extra ? `<div class="menu-extra-banner"><span class="menu-extra-icon">✦</span><span><strong>Além das pizzas</strong><small>${category.extra}</small></span></div>` : ''}`
+}
 
 function render() {
   document.querySelector('#app').innerHTML = `
@@ -63,7 +94,7 @@ function render() {
               </div>
               <div class="hero-notes">
                 <div><strong>20</strong><span>pessoas<br />mínimo</span></div>
-                <div><strong>3 horas</strong><span>tempo de<br />evento</span></div>
+                <div><strong>3 horas</strong><span>regra geral<br />do evento</span></div>
                 <div><strong>+ região</strong><span>taxa de<br />deslocamento</span></div>
               </div>
             </div>
@@ -120,32 +151,30 @@ function render() {
               <article class="plan-card basic-card">
                 <div class="plan-card-top"><span class="plan-index">01 / 02</span><span class="plan-tag">Essencial</span></div>
                 <h3>Básico</h3><p>${PRICING.basic.description}</p>
-                <div class="price-note">Consulte as combinações disponíveis</div>
                 <div class="plan-rule"></div>
-                <ul><li>Pizzas à vontade durante o evento</li><li>Até 6 sabores diferentes</li><li>Evento de até 3 horas · bebidas opcionais</li></ul>
+                <ul><li>Pizzas à vontade</li><li>Até 6 sabores diferentes</li><li>Sabores do cardápio Básico</li></ul>
                 <button class="plan-cta" data-plan="basic">Selecionar básico <span>↗</span></button>
               </article>
               <article class="plan-card premium-card">
                 <div class="plan-card-top"><span class="plan-index">02 / 02</span><span class="plan-tag featured">Mais escolhido</span></div>
                 <h3>Premium</h3><p>${PRICING.premium.description}</p>
-                <div class="price-note">Consulte as combinações disponíveis</div>
                 <div class="plan-rule"></div>
-                <ul><li>Pizzas à vontade + sabores Premium</li><li>Entradas: patê de gorgonzola e bruschetta</li><li>Doces e garçons opcionais</li></ul>
+                <ul><li>Pizzas à vontade</li><li>Sabores Premium e entradas</li><li>Doces disponíveis conforme o combo</li></ul>
                 <button class="plan-cta" data-plan="premium">Selecionar premium <span>↗</span></button>
               </article>
             </div>
             <div class="addons-strip"><div class="addons-title"><span class="plus-mark">+</span><strong>Adicionais disponíveis<br />conforme o seu evento</strong></div><div><span class="addon-value">Bebidas</span><small>opcional</small></div><div><span class="addon-value">Garçons</span><small>opcional</small></div><div><span class="addon-value">Deslocamento</span><small>conforme região</small></div></div>
+            <div class="rules-strip"><span class="rules-icon">◷</span><div><strong>Regra geral do evento</strong><p>O serviço tem duração de até 3 horas. A quantidade mínima é de 20 pessoas.</p></div></div>
           </div>
         </section>
 
         <section class="section menu-section" id="cardapio">
           <div class="container">
             <div class="section-intro split-intro"><div><p class="eyebrow"><span>04</span> O sabor da experiência</p><h2>Um cardápio<br /><em>feito à mão.</em></h2></div><p>Nossas pizzas são preparadas de forma artesanal, com massa de longa fermentação, bordas altas e aeradas, crocantes por fora e macias por dentro.</p></div>
-            <div class="menu-grid">
-              <article class="menu-card menu-basic"><div class="menu-card-head"><span class="menu-kicker">Sabores</span><span class="menu-label">Básico</span></div><p>Muçarela · Calabresa · Margherita · Portuguesa · Bacon · Peito de peru · Baiana · Frango com bacon · Milho com bacon · Caipira · Brócolis · Alho</p></article>
-              <article class="menu-card menu-premium"><div class="menu-card-head"><span class="menu-kicker">Sabores</span><span class="menu-label">Premium</span></div><p>Dona Tereza · Palmito · Pepperoni · Carne seca com abóbora · Brie com geleia · Frango com Catupiry · 4 queijos · 5 queijos</p><div class="menu-extra"><strong>Entradas inclusas</strong><span>Patê de gorgonzola · Bruschetta</span></div></article>
-              <article class="menu-card menu-sweets"><div class="menu-card-head"><span class="menu-kicker">Para fechar</span><span class="menu-label">Doces</span></div><p><strong>Básicos:</strong> Romeu e Julieta · Brigadeiro · Delícia de uva · Brigadeiro com banana</p><p><strong>Premium:</strong> Nutella · Prestígio · Banoffe · Kinder Bueno</p></article>
+            <div class="menu-tabs" role="tablist" aria-label="Categorias do cardápio">
+              ${Object.entries(MENU).map(([key, category]) => `<button class="menu-tab ${state.menuTab === key ? 'active' : ''}" data-menu="${key}" role="tab" aria-selected="${state.menuTab === key}"><span>${String(Object.keys(MENU).indexOf(key) + 1).padStart(2, '0')}</span>${category.label}</button>`).join('')}
             </div>
+            <div class="menu-panel">${renderMenuPanel()}</div>
             <div class="structure-strip"><div><span class="structure-icon">⌂</span><strong>Estrutura necessária</strong></div><p>Preparamos massa e ingredientes em nossa cozinha. Para assar no evento, precisamos de tomadas padrão brasileiro <strong>20A / 220V</strong> e uma bancada para apoio.</p><span class="structure-note">Consumo no local<br />durante o evento</span></div>
           </div>
         </section>
@@ -155,7 +184,7 @@ function render() {
             <div class="section-intro split-intro experience-intro"><div><p class="eyebrow"><span>05</span> Do primeiro contato ao brinde</p><h2>Você escolhe.<br /><em>A gente realiza.</em></h2></div><p>Um processo direto para deixar a contratação simples e a experiência dos seus convidados inesquecível.</p></div>
             <div class="steps-grid">
               <div class="step"><span class="step-number">01</span><h3>Conte o seu plano</h3><p>Informe a data, o local e a quantidade de convidados. Comece pelo formulário para solicitar sua proposta.</p></div>
-              <div class="step"><span class="step-number">02</span><h3>Personalize o formato</h3><p>Escolha entre Básico ou Premium e inclua bebidas e garçons conforme o perfil do seu evento.</p></div>
+              <div class="step"><span class="step-number">02</span><h3>Personalize o formato</h3><p>Escolha entre Básico ou Premium e informe se deseja bebidas e garçons como adicionais.</p></div>
               <div class="step"><span class="step-number">03</span><h3>Receba a proposta</h3><p>Confirmamos disponibilidade, deslocamento conforme a região e os detalhes para o seu orçamento fechado.</p></div>
             </div>
             <div class="region-banner"><div class="region-symbol">✦</div><div><p class="card-kicker">Onde a festa acontece</p><h3>Atendimento em toda a região.</h3><p>O deslocamento será custeado de acordo com a região onde o seu evento acontecer.</p></div><a class="button button-dark" href="#orcamento">Montar minha solicitação <span>↗</span></a></div>
@@ -176,6 +205,13 @@ function bindEvents() {
       state.plan = button.dataset.plan
       render()
       if (button.closest('.plan-card')) document.querySelector('#orcamento')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    })
+  })
+  document.querySelectorAll('[data-menu]').forEach((button) => {
+    button.addEventListener('click', () => {
+      state.menuTab = button.dataset.menu
+      render()
+      document.querySelector('#cardapio')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     })
   })
 
