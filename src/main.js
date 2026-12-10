@@ -1,5 +1,7 @@
 import './styles.css'
 
+const ASSET_BASE = import.meta.env.BASE_URL
+
 const PRICING = {
   basic: { label: 'Plano Básico', description: 'Pizzas à vontade com sabores básicos para celebrar sem complicação.' },
   premium: { label: 'Plano Premium', description: 'Sabores Premium, entradas e doces para uma experiência mais completa.' },
@@ -67,7 +69,7 @@ function render() {
       <header class="header">
         <div class="container header-inner">
           <a class="brand" href="#inicio" aria-label="Ide Pizzas Eventos - início">
-            <img src="/logo-ide-pizzas.jpeg" alt="Logo Ide Pizzas Eventos" />
+            <img src="${ASSET_BASE}logo-ide-pizzas.jpeg" alt="Logo Ide Pizzas Eventos" />
             <span class="brand-name">IDE <strong>PIZZAS</strong><small>EVENTOS</small></span>
           </a>
           <nav class="nav" aria-label="Navegação principal">
